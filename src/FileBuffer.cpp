@@ -24,7 +24,7 @@ FileBuffer::FileBuffer(fs::path&& file_path) {
 												return std::move(file);
 								
 				}
-			 const	std::string& FileBuffer::get_data() noexcept {
+			 const	std::string& FileBuffer::get_data() const noexcept {
 			 				 return file.data;
 				}
 }	

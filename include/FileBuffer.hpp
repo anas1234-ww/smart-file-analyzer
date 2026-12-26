@@ -1,4 +1,5 @@
 #pragma once
+#include <ios>
 #include <iostream>
 #include <sstream> //for stringstream
 #include <fstream>
@@ -25,7 +26,8 @@ namespace smart_file{
 		  						 
 		  						 FileInfo move_file() noexcept;
 		  						 
-		  						 const std::string& get_data() noexcept;
+		  						 const std::string& get_data() const noexcept;
+								 virtual std::string find_word(std::string_view word) const = 0;
 		  						 virtual ~FileBuffer() = default;
    };
 }   

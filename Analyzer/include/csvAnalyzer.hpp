@@ -4,6 +4,7 @@
 #include <iostream>
 #include <sstream> //for stringstream
 #include <string>
+#include <string_view>
 
 #include "FileBuffer.hpp"
 
@@ -16,14 +17,15 @@ class csvAnlz : public smart_file::FileBuffer {
      
      explicit csvAnlz(fs::path file_path) noexcept;
      
-     std::string p_loc_file(const std::string& data , uint32_t col , uint32_t row); 
-  
-  
-  public:
+     std::string p_get_cell(const std::string& data , uint32_t col , uint32_t row) const; 
+	 
+	 std::string p_find_word(const std::string& data , std::string_view word) const;
+				       
      
+     std::string get_cell(uint32_t col , uint32_t row); 
      
-     std::string loc_file(uint32_t col , uint32_t row); 
-     
+	 std::string find_word(std::string_view word) const override;
+	 
      ~csvAnlz() = default;
 };        
 }       

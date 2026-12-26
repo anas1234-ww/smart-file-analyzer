@@ -1,13 +1,17 @@
 #include "csvAnalyzer.hpp"
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <string_view>
 
 
 namespace fs = std::filesystem;
  
 namespace Analyzer {
-				
+ 
 			  csvAnlz::csvAnlz(fs::path file_path) noexcept : FileBuffer(std::move(file_path)){}
 				
-				  std::string csvAnlz::p_loc_file(const std::string& data , uint32_t col , uint32_t row){
+				  std::string csvAnlz::p_get_cell(const std::string& data , uint32_t col , uint32_t row) const{
 				  			  
 							  uint32_t  m_col = 0 , m_row = 0;
 							  
@@ -32,9 +36,29 @@ namespace Analyzer {
 							   }
 							   return qalima;
 				}
+		  std::string csvAnlz::p_find_word(const std::string& data , std::string_view word) const{
+			  	      std::string line{};
+					  std::istringstream iss( data);
+					  
+					  while (std::getline(iss , line)){
+						   std::string qalima{};
+						   while(std::getline(iss , qalima , ',')){
+							  if (qalima == word) {
+								  return line;
+							  }
+						   }
+					  }
+					  line = "";
+					  return line;
+		  }		
 			  
-		  std::string csvAnlz::loc_file(uint32_t col , uint32_t row){
-		  			  return p_loc_file(get_data() , col , row);
+		  std::string csvAnlz::get_cell(uint32_t col , uint32_t row){
+		  			  return p_get_cell(get_data() , col , row);
+		  }
+		  
+		  std::string csvAnlz::find_word(std::string_view word) const{
+			  
+			          return p_find_word(get_data() , word);
 		  }
 				
 				
