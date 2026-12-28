@@ -17,14 +17,17 @@ FileBuffer::FileBuffer(fs::path&& file_path) {
 								
 								file.size_bytes = file.data.size();
 				}else throw std::runtime_error("The file is not found");
-				
+        
  }
 				FileInfo FileBuffer::move_file() noexcept {
 								
 												return std::move(file);
 								
 				}
-			 const	std::string& FileBuffer::get_data() const noexcept {
+				FileBuffer::operator bool() const{
+					return get_data().empty();
+				}
+			 const std::expected<std::string& ,  FileBuffer::get_data() const noexcept {
 			 				 return file.data;
 				}
 }	
