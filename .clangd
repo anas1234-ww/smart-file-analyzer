@@ -1,2 +1,9 @@
 CompileFlags:
-  CompilationDatabase: build
+    Add:
+          - -std=c++23
+            Remove:
+                  - -std=c++*
+            Diagnostics:
+                Suppress:
+                      - drv_unknown_argument
+
